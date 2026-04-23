@@ -3,6 +3,10 @@ from .models import Student, StudentProfile
 from django.contrib.auth.hashers import make_password, check_password
 from django.core.mail import send_mail
 # Create your views here.
+from django.contrib import messages
+import random
+import string
+
 def home(request):
     return render(request,"home.html")
 
@@ -96,10 +100,11 @@ def login(request):
                 request.session["email"] = student.email
                 return redirect('index')
             else:
-                print("wrong password")
+                messages.error(request, "Invalid Password")
                 return redirect('login')
         except:
-            print("Student with this email does not exist")
+           
+            messages.error(request, "Student with this email does not exist")
             return redirect('login')
 
 
@@ -151,12 +156,14 @@ def reset_password(request):
         email = request.POST.get('email')
         try:
             student = Student.objects.get(email = email)
-            import random
-            
-            new_password = random.randint(1,10)
+
+            characters = string.ascii_letters+string.digits
+            new_password=""
+            for i in range(1,9):
+                new_password += "".join(random.choices(characters))
+
             student.password = make_password(new_password)
             student.save()
-
             send_mail(
                 'New Password',
                 f'Your new password is {new_password}',

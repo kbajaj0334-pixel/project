@@ -11,7 +11,7 @@
             crossorigin="anonymous">
     </head>
     <body>
-        <div class="container m-4 ">
+        <div class="container m-4" style="margin-top:150px !important;">
             <h2 class="pb-3">Login Now</h2>
             <form method="post">
                 {% csrf_token %}
@@ -30,6 +30,19 @@
                 <button type="submit" class="btn btn-primary mt-3">Submit</button>
             </form>
         </div>
+
+<div style="top:0 ; position:fixed; " class="container m-5">
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-primary alert-dismissible fade show" role="alert">
+  <strong>{{ message }}</strong>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endfor %}
+{% endif %}
+</div>
+
+
 
 <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog">
